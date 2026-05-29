@@ -1,0 +1,80 @@
+<div class="flex h-full flex-col rounded-lg border border-border bg-card">
+  <!-- Header -->
+  <div class="border-b border-border px-4 py-3">
+    <h2 class="text-sm font-semibold">Carteira</h2>
+  </div>
+
+  <!-- Cards -->
+  <div class="grid grid-cols-2 gap-3 border-b border-border p-4">
+    <div class="rounded-md border border-border bg-background p-3">
+      <div class="text-[10px] uppercase text-muted-foreground">
+        total
+      </div>
+
+      <div class="mt-1 text-2xl font-bold font-mono">${{ patrimony }}</div>
+
+      <div class="mt-1 text-xs flex items-center gap-1" [ngClass]="dayPnl >= 0 ? 'text-bull' : 'text-bear'">
+        <span>{{ dayPnl >= 0 ? "+" : "" }}{{ fmtUsd(MathRef.abs(dayPnl)) }}</span>
+        <span>({{ 5 }}%)</span>
+      </div>
+    </div>
+
+    <div class="rounded-md border border-border bg-background p-3">
+      <div class="text-[10px] uppercase text-muted-foreground">
+        P&L acumulado
+      </div>
+
+      <div class="mt-1 flex items-center gap-2 text-bull">
+        <span class="text-2xl font-bold">{{pl}}</span>
+      </div>
+
+      <div class="text-xs text-muted-foreground">desde abertura da conta</div>
+    </div>
+  </div>
+
+  <!-- Header tabela -->
+  <div class="grid grid-cols-12 gap-2 border-b border-border px-4 py-2 text-[10px] uppercase text-muted-foreground">
+    <div class="col-span-3">Ativo</div>
+    <div class="col-span-2 text-right">Quantidade</div>
+    <div class="col-span-3 text-right">P. medio</div>
+    <div class="col-span-4 text-right">Total</div>
+  </div>
+
+  <!-- Lista -->
+  <ul class="flex-1 overflow-auto">
+
+    <ng-container *ngIf="positions.length > 0; else emptyState">
+
+      <li *ngFor="let p of positions"
+        class="grid grid-cols-12 items-center gap-2 border-b border-border/40 px-4 py-3 hover:bg-secondary/30">
+        <div class="col-span-3 flex items-center gap-2">
+          <div class="h-7 w-7 flex items-center justify-center rounded-full bg-secondary text-[10px] font-bold">
+            BRL
+          </div>
+          <span class="font-mono text-sm">{{ p.symbol }}</span>
+        </div>
+
+        <div class="col-span-2 text-right font-mono text-sm">
+          {{ p.quantity }}
+        </div>
+
+        <div class="col-span-3 text-right font-mono text-sm">
+          {{ p.avgPrice.toFixed(2) }}
+        </div>
+
+        <div class="col-span-4 text-right font-mono text-sm">
+          {{ (p.quantity * p.avgPrice).toFixed(2) }}
+        </div>
+      </li>
+
+    </ng-container>
+
+    <!-- 🔥 Estado vazio -->
+    <ng-template #emptyState>
+      <li class="py-10 text-center text-muted-foreground">
+        Nenhuma posição disponível
+      </li>
+    </ng-template>
+
+  </ul>
+</div>

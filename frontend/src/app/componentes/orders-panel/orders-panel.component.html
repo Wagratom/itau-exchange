@@ -1,0 +1,101 @@
+<div class="flex h-full flex-col rounded-lg border border-border bg-card">
+  <!-- Tabs -->
+  <div class="flex items-center gap-1 border-b border-border px-3 py-2">
+    <button
+      (click)="setTab('open')"
+      class="rounded-md px-3 py-1.5 text-sm"
+      [ngClass]="
+        tab === 'open'
+          ? 'bg-secondary text-foreground'
+          : 'text-muted-foreground hover:text-foreground'
+      "
+    >
+      Ordens abertas
+      <span class="ml-2 rounded bg-secondary px-2 py-0.5 text-[10px]">
+        {{ oppened.length }}
+      </span>
+    </button>
+
+    <button
+      (click)="setTab('history')"
+      class="rounded-md px-3 py-1.5 text-sm"
+      [ngClass]="
+        tab === 'history'
+          ? 'bg-secondary text-foreground'
+          : 'text-muted-foreground hover:text-foreground'
+      "
+    >
+      Histórico
+    </button>
+
+    <div class="ml-auto text-[10px] uppercase text-muted-foreground">
+      off streaming
+    </div>
+  </div>
+
+  <!-- OPEN ORDERS -->
+  <div class="flex-1 overflow-auto">
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="border-b border-border text-[10px] text-muted-foreground">
+          <th class="px-3 py-2 text-left">Hora</th>
+          <th class="px-3 py-2 text-left">Simbolo</th>
+          <th class="px-3 py-2 text-left">Tipo</th>
+          <th class="px-3 py-2 text-left">Lado</th>
+          <th class="px-3 py-2 text-right">Preço</th>
+          <th class="px-3 py-2 text-right">Qtd</th>
+          <th class="px-3 py-2 text-left">Status</th>
+          <th class="px-3 py-2 text-right">Ação</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngIf="tab === 'open' && oppened.length === 0 || tab === 'history' && orders.length === 0">
+          <td colspan="9" class="py-10 text-center text-muted-foreground">
+            Nenhuma ordem aberta
+          </td>
+        </tr>
+
+        <tr
+          *ngFor="let o of tab === 'open' ? oppened : orders"
+          class="border-b border-border/40 hover:bg-secondary/30"
+        >
+          <td class="px-3 py-2 text-muted-foreground">
+            {{ o.createdAt | date: "dd/MM HH:mm" }}
+          </td>
+          <td class="px-3 py-2 font-semibold">{{ o.symbol }}</td>
+          <td class="px-3 py-2 text-muted-foreground">mercado</td>
+
+          <td class="px-3 py-2">
+            <span
+              class="px-2 py-0.5 text-[10px] uppercase rounded"
+              [ngClass]="
+                o.type === 'COMPRA'
+                  ? 'bg-green-500/20 text-green-500'
+                  : 'bg-red-500/20 text-red-500'
+              "
+            >
+              {{ o.type === "COMPRA" ? "Compra" : "Venda" }}
+            </span>
+          </td>
+
+          <td class="px-3 py-2 text-right font-mono">{{ o.price }}</td>
+          <td class="px-3 py-2 text-right font-mono">{{ o.quantity }}</td>
+
+          <td class="px-3 py-2 text-muted-foreground">
+            {{ o.status }}
+          </td>
+
+          <td class="px-3 py-2 text-right">
+            <button
+              (click)="cancel(o.id)"
+              class="text-red-500 text-xs hover:underline"
+            >
+              Cancelar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

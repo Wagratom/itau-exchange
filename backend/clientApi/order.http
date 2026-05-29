@@ -1,0 +1,18 @@
+# POST http://localhost:3000/api/orders HTTP/1.1
+# Content-Type: application/json
+
+# {
+#   "userId": "user-001",
+#   "symbol": "ITUB3",
+#   "type": "COMPRA",
+#   "quantity": 90
+# }
+
+
+GET http://localhost:3000/api/orders/user/user-001 HTTP/1.1
+
+# GET http://localhost:3000/api/orders?status=EXECUTADA HTTP/1.1
+
+# GET http://localhost:3000/api/orders/022e90bf-fc00-4f3c-83bf-18ea8532a2bc HTTP/1.1
+
+# DELETE http://localhost:3000/api/orders/5c389f1e-9117-49b8-af56-f78812aa2eaa HTTP/1.1

@@ -1,0 +1,57 @@
+<div class="flex h-full flex-col rounded-lg border border-border bg-card">
+  <!-- Header -->
+  <div class="flex items-center justify-between border-b border-border px-4 py-3">
+    <h2 class="text-sm font-semibold">Ativos disponíveis</h2>
+    <span class="text-[10px] uppercase tracking-wider text-muted-foreground">
+      {{ assets.length }} pares
+    </span>
+  </div>
+
+  <!-- Tabs -->
+  <div class="flex gap-1 border-b border-border px-2 py-2 text-xs">
+    <button class="rounded-md px-2.5 py-1 bg-secondary text-foreground">
+      Favoritos
+    </button>
+
+  </div>
+
+  <!-- Header grid -->
+  <div
+    class="grid grid-cols-12 gap-2 border-b border-border px-5 py-2 text-[10px] uppercase tracking-wider text-muted-foreground">
+    <div class="col-span-6">Par</div>
+    <div class="col-span-6 text-right">Preço</div>
+  </div>
+
+  <!-- List -->
+  <ul class="flex-1 overflow-y-auto">
+    <li *ngFor="let a of assets">
+      <button (click)="selectAsset(a)"
+        class="grid w-full grid-cols-12 items-center gap-2 border-l-2 px-4 py-2.5 text-left text-sm transition-colors"
+        [ngClass]="
+          a.symbol === selected.symbol
+            ? 'border-primary bg-secondary/60'
+            : 'border-transparent hover:bg-secondary/40'
+        ">
+        <!-- Symbol -->
+        <div class="col-span-6 flex items-center gap-2 min-w-0">
+          <span class="text-muted-foreground text-xs">★</span>
+
+          <div class="min-w-0">
+            <div class="font-semibold truncate">
+              {{ a.symbol }}
+            </div>
+
+            <div class="truncate text-[11px] text-muted-foreground">
+              {{ a.name }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Price -->
+        <div class="col-span-6 text-right font-mono">
+          {{ a.price }}
+        </div>
+      </button>
+    </li>
+  </ul>
+</div>
