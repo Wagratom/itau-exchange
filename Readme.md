@@ -25,8 +25,4 @@ Este projeto representa um MVP funcional, e não uma versão final de produção
 
 Existem débitos técnicos conhecidos, principalmente na área de observabilidade e estrutura de logs, que seriam priorizados em uma próxima iteração.
 
-Devido ao prazo e à complexidade do desafio, o desenvolvimento foi concluído dentro do possível até a data combinada. Ainda assim, o projeto cobre as principais regras de negócio e decisões arquiteturais propostas no desafio.  
-
-Espero que gostem, dei meu melhor e até varei umas noites de sono. Espero um feedback a altura, obrigadoooo! 
-# itau-exchange
-# itau-exchange
+Devido ao prazo de 4 dias e à complexidade do desafio, o desenvolvimento foi concluído dentro do possível até a data combinada. Ainda assim, o projeto cobre as principais regras de negócio e decisões arquiteturais propostas no desafio.  
